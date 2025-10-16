@@ -36,7 +36,8 @@ local addr, err = dns.lookup("example.com", 5)
 Note: CCHTTP does not automatically find an available DNS server. You can set the ID of the server you use with the setting `networking.dns`. You can also search for an available DNS server using `dns.findDNS()`, which will return the id of the first DNS server to respond.
 ### CCSurf
 CCSurf is a straightforward, minimal browser meant to act as the bare minimum for working with CCML websites.
-<img width="1270" height="737" alt="image" src="https://github.com/user-attachments/assets/fc619ce0-9230-4b65-8d17-fe2b6b780089" />
+<img width="635" height="368.5" alt="image" src="https://github.com/user-attachments/assets/fc619ce0-9230-4b65-8d17-fe2b6b780089" />
+
 In the toolbar, there is:
 - An indicator (for knowing if you are connected, disconnected, or trying to connect to a server)
 - A bookmark button (Saves that page and loads it up on startup)
