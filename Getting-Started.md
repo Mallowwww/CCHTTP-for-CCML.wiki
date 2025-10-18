@@ -7,6 +7,46 @@ It will let you choose between several different distributions, including the op
 The following sections will help you get started with each of the services offered by CCHTTP:
 # Client
 The client distribution comes with APIs for interacting with other CCHTTP-compatible computers, as well as the CCSurf web browser. It also comes with Craftium, an API for making browser windows from CCML data.
+### CCML
+CCML is the programming language behind CCHTTP web pages. It's similar in some ways to HTML, but is not directly compatible with it.CCML works using Basal2's XML parser. Therefore, if you want to learn how to make interactive elements, then your best bet is the Basal2 wiki. I'll give a quick overview of how to use basic elements here, however, as well as any changes to the spec made by CCML.
+
+Here is an example website:
+```xml
+<env>{ textVariable = "Hi there!" }</env>
+<label text="${textVariable}" width="{parent.width}"/>
+```
+Notice that, to access a variable in scope, you use the `${}` format, and to access an element's entries, you use `{}` instead. The dollar sign tells Basal2 to get the value from the environment rather than the element.
+
+CCML also enables scripting by setting functions as variables in the environment table:
+```xml
+<env>{ myFunc = function(self) self:setBackground(colors.yellow) end }</env>
+<button onClick="myFunc" text="Click me!" />
+```
+Notice that you don't need to put curly braces around the function name. As well, the onClick function provides the clicked element as a parameter, allowing you to change that element. There also exists a `getElement(id)` function that lets you find an element with a given ID and call Basalt2 methods on it.
+
+Here is a list of all available environment variables provided by default:
+```lua
+env = {
+    frame, -- the current browser frame
+    os = { ... }, -- some helpful os functions, but not all
+    sleep,
+    keys, -- keyboard information
+    colors,
+    colours,
+    pairs,
+    tostring,
+    type,
+    error,
+    textutils,
+    getElement, -- function that returns an element with a given ID, or nil if it doesn't exist
+    redirect, -- if available in the browser, a function that redirects to a new URL
+    dns, -- if available in the browser
+    http, -- if available in the browser
+    cchttp, -- if available in the browser
+    statusCode, -- if available in the browser
+}
+```
+There is also code to check for a `onStart()` function that you can define in the environment. If it exists, it is called with no parameters just before the frame is sent back to the browser.
 ### Craftium
 To start a Craftium instance, pass it a new blank frame from Basalt2, the CCML data you want to render, and optionally CCHTTP and HTTP objects (not including these objects disallows their use by the website). Setting the background and foreground colors will set the defaults, not override the website's colors.
 ```lua
