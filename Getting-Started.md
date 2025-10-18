@@ -8,7 +8,7 @@ The following sections will help you get started with each of the services offer
 # Client
 The client distribution comes with APIs for interacting with other CCHTTP-compatible computers, as well as the CCSurf web browser. It also comes with Craftium, an API for making browser windows from CCML data.
 ### CCML
-CCML is the programming language behind CCHTTP web pages. It's similar in some ways to HTML, but is not directly compatible with it.CCML works using Basal2's XML parser. Therefore, if you want to learn how to make interactive elements, then your best bet is the Basal2 wiki. I'll give a quick overview of how to use basic elements here, however, as well as any changes to the spec made by CCML.
+CCML is the programming language behind CCHTTP web pages. It's similar in some ways to HTML, but is not directly compatible with it.CCML works using Basalt2's XML parser. Therefore, if you want to learn how to make interactive elements, then your best bet is the Basalt2 wiki. I'll give a quick overview of how to use basic elements here, however, as well as any changes to the spec made by CCML.
 
 Here is an example website:
 ```xml
